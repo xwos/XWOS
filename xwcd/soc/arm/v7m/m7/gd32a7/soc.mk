@@ -31,6 +31,7 @@ SOC_CXXSRCS :=
 SOC_EOBJS :=
 
 SOC_CSRCS += soc_init.c
+SOC_CSRCS += soc_hwsem.c
 SOC_CSRCS += xwosimpl_irq.c
 SOC_CSRCS += xwosimpl_skd.c
 SOC_CSRCS += xwosimpl_syshwt.c
