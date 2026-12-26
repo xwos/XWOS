@@ -410,8 +410,12 @@ __xwup_code
 struct xwup_skd * xwup_skd_dsth_lc(void)
 {
         struct xwup_skd * xwskd = &xwup_skd;
+        xwreg_t th_cpuirq;
 
-        xwup_cpuirq_save_lc(&xwskd->th_cpuirq);
+        xwup_cpuirq_save_lc(&th_cpuirq);
+        if ((xwsq_t)0 == xwskd->dis_th_cnt) {
+                xwskd->th_cpuirq = th_cpuirq;
+        }
         xwskd->dis_th_cnt++;
         return xwskd;
 }
@@ -425,9 +429,13 @@ struct xwup_skd * xwup_skd_enth_lc(void)
 {
         struct xwup_skd * xwskd = &xwup_skd;
 
-        xwskd->dis_th_cnt--;
-        if ((xwsq_t)0 == xwskd->dis_th_cnt) {
-                xwup_cpuirq_restore_lc(xwskd->th_cpuirq);
+        if (!xwup_cpuirq_test_lc()) {
+                if (xwskd->dis_th_cnt > (xwsq_t)0) {
+                        xwskd->dis_th_cnt--;
+                }
+                if ((xwsq_t)0 == xwskd->dis_th_cnt) {
+                        xwup_cpuirq_restore_lc(xwskd->th_cpuirq);
+                }
         }
         return xwskd;
 }
