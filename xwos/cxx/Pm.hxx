@@ -62,13 +62,13 @@ class Pm
     virtual void suspendPeriph() = 0;
     virtual void wakeupCpu() = 0;
     virtual void sleepCpu() = 0;
+  public:
     /**
      * @brief 进入低功耗模式
      * @note
      * 此C++API只能由 `class Pm` 的实现类调用，只会使得运行代码的CPU进入低功耗模式，不影响其他CPU。
      */
     void suspend() { xwos_pm_suspend(); }
-  public:
     /**
      * @brief 从低功耗模式恢复
      * @note
