@@ -25,6 +25,8 @@
 
 #define SYSCFG_CPNUM (*((volatile xwu32_t *)0x40010224U))
 
+extern xwer_t mcal_mcmu_call(xwid_t ch, ...);
+
 __xwbsp_code
 xwer_t xwospl_skd_init(__unused struct xwospl_skd * xwskd)
 {
@@ -61,7 +63,7 @@ xwer_t xwospl_skd_start(__xwcc_unused struct xwospl_skd * xwskd)
 __xwbsp_code
 void xwospl_skd_chkpmpt_oc(__xwcc_unused struct xwospl_skd * xwskd)
 {
-        /* soc_icc_call(xwskd->id, (soc_icc_func_f)xwosplcb_skd_chkpmpt_lc, (void *)xwskd); */
+        mcal_mcmu_call(SOCCFG_MCMU_CH_SKD_CHKPMPT, xwskd);
 }
 
 __xwbsp_code __xwcc_naked
@@ -123,5 +125,6 @@ void xwospl_thd_immigrate(struct xwospl_thd * thd, xwid_t cpuid)
 {
         XWOS_UNUSED(cpuid);
         xwosplcb_thd_immigrate_lic(thd);
+        mcal_mcmu_call(SOCCFG_MCMU_CH_SKD_IMMIGRATE, thd);
 }
 #endif
